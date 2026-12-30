@@ -4,6 +4,13 @@ window.ChronoGame = window.ChronoGame || {};
   CG.STORAGE_KEY = 'chrono_thread_engine_config_v7';
   CG.BEST_WALLS_KEY = 'chrono_thread_best_walls_v1';
 
+  // Score the player is challenged to beat.
+  // Later this can come from a server (the world best score).
+  CG.BEST_HIGH_SCORE = 21;
+  // Each new player's target is BEST_HIGH_SCORE plus or minus this.
+  CG.HIGH_SCORE_SPREAD = 8;
+  CG.TARGET_SCORE_STORAGE_KEY = 'chrono_thread_target_score_v1';
+
   CG.DEFAULT_GAME_CONFIG = {
     // High-Level Gameplay, Lives & Progression
     INITIAL_LIVES: 2,

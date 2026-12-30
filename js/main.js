@@ -22,6 +22,11 @@
 
   CG.updateUI = function () {
     dom.scoreEl.textContent = st.obstaclesPassed;
+    if (dom.hudRivalEl) {
+      const beaten = Math.max(st.bestWallsCleared, st.obstaclesPassed) > st.rivalWalls;
+      dom.hudRivalEl.textContent = `ECHO ${st.rivalWalls}`;
+      dom.hudRivalEl.classList.toggle('hidden', beaten);
+    }
 
     // Diegetic In-World Sync Multiplier (visible only from 2x upward, formatted as "2x"..."10x"..."20x")
     const effectiveChain = CG.getEffectiveChain();

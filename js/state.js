@@ -6,7 +6,23 @@
     savedBestWalls = parseInt(localStorage.getItem(CG.BEST_WALLS_KEY) || '0', 10) || 0;
   } catch (_) {}
 
+  // Rival target: picked once on first launch, then kept
+  let rivalWalls = 0;
+  try {
+    rivalWalls = parseInt(localStorage.getItem(CG.TARGET_SCORE_STORAGE_KEY), 10) || 0;
+  } catch (_) {}
+  if (!rivalWalls) {
+    const minTarget = Math.max(1, CG.BEST_HIGH_SCORE - CG.HIGH_SCORE_SPREAD);
+    const maxTarget = CG.BEST_HIGH_SCORE + CG.HIGH_SCORE_SPREAD;
+    rivalWalls = minTarget + Math.floor(Math.random() * (maxTarget - minTarget + 1));
+    try { localStorage.setItem(CG.TARGET_SCORE_STORAGE_KEY, String(rivalWalls)); } catch (_) {}
+  }
+
   CG.dom = {
+    menuRivalBox: document.getElementById('menu-rival-box'),
+    menuRivalEl: document.getElementById('menu-rival'),
+    hudRivalEl: document.getElementById('hud-rival'),
+    goRivalEl: document.getElementById('go-rival'),
     gameStage: document.getElementById('game-stage'),
     canvas: document.getElementById('game'),
     ctx: document.getElementById('game').getContext('2d'),
@@ -57,6 +73,7 @@
     obstaclesPassed: 0,
     speedProgressWalls: 0,
     bestWallsCleared: savedBestWalls,
+    rivalWalls: rivalWalls,
     chainScore: 0,
     combo: 1,
     comboPopFrames: 0,

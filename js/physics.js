@@ -166,6 +166,13 @@
     CG.clearAllInputs();
 
     const isNewRecord = st.obstaclesPassed > st.bestWallsCleared && st.obstaclesPassed > 0;
+    if (CG.dom.goRivalEl) {
+      const beaten = st.bestWallsCleared > st.rivalWalls;
+      const justBeaten = !beaten && st.obstaclesPassed > st.rivalWalls;
+      CG.dom.goRivalEl.textContent = justBeaten ? 'ECHO DEFEATED' : `ECHO TO BEAT: ${st.rivalWalls}`;
+      CG.dom.goRivalEl.classList.toggle('defeated', justBeaten);
+      CG.dom.goRivalEl.classList.toggle('hidden', beaten);
+    }
     if (st.obstaclesPassed > st.bestWallsCleared) {
       st.bestWallsCleared = st.obstaclesPassed;
       try {

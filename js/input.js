@@ -55,6 +55,11 @@
       dom.menuBestWallsEl.textContent = String(st.bestWallsCleared);
     }
 
+    if (dom.menuRivalEl) {
+      dom.menuRivalEl.textContent = String(st.rivalWalls);
+      dom.menuRivalBox.classList.toggle('hidden', st.bestWallsCleared > st.rivalWalls);
+    }
+
     // Detect device for controls hint
     const isTouch = window.matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window);
     if (dom.controlsHintEl) {
